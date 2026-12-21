@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasty Thindi — College Canteen Ordering System &amp; JS Lab</title>
+  <meta name="description" content="Tasty Thindi college canteen interactive ordering system demonstrating JavaScript variables, scope, functions, events, event triggers, and popup boxes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Tasty Thindi Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#ttGrad)" />
+            <path d="M10 19.5C10 24 13.4 27 18 27C22.6 27 26 24 26 19.5H10Z" fill="#FFF7ED" />
+            <path d="M8.5 19.5H27.5" stroke="#FFF7ED" stroke-width="2" stroke-linecap="round" />
+            <path d="M13.5 14.5C13.5 12.8 14.8 12.5 14.8 10.8" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M18 14.5C18 12.3 19.4 12 19.4 10" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M22.5 14.5C22.5 12.8 23.6 12.5 23.6 11" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="ttGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#EA580C" />
+                <stop offset="1" stop-color="#9A3412" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TASTY THINDI</strong>
+          <small>College Canteen </small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#variables" class="nav-link">Variables &amp; Scope</a>
+        <a href="#functions" class="nav-link">Functions</a>
+        <a href="#events" class="nav-link">Events</a>
+        <a href="#event-triggers" class="nav-link">Event Triggers</a>
+        <a href="#popups" class="nav-link">Popup Boxes</a>
+        <a href="#menu" class="nav-link">Menu &amp; Cart</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#menu" class="cart-pill-btn" id="headerCartBtn" aria-label="Go to Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-pill-label">Cart</span>
+          <span class="cart-count-badge" id="headerCartCount">0</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="hero-section section-anchor">
+      <div class="hero-bg-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            WT Lab Task – 03 &bull; Live Interactive Canteen
+          </span>
+          <h1 class="hero-title">
+            Fresh South Indian Taste at <span class="text-gradient">Tasty Thindi</span>
+          </h1>
+          <p class="hero-subtitle">
+            Your campus canteen ordering experience built to master JavaScript fundamentals —
+            explore South Indian tiffins, crispy fast food, bakery bites, sweets &amp; desserts,
+            and refreshing juices, milkshakes, tea &amp; coffee. Pay easily with <strong>UPI</strong> or <strong>Cash</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#menu" class="btn btn-primary btn-lg">
+              <span>Explore Food Menu</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#variables" class="btn btn-outline btn-lg">Explore JS Modules</a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="meta-chip">
+              <span class="meta-icon" aria-hidden="true">⚡</span>
+              <span><strong>5</strong> Core JS Modules</span>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-icon" aria-hidden="true">🍽️</span>
+              <span><strong id="heroMenuCount">31</strong> Canteen Items</span>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-icon" aria-hidden="true">💳</span>
+              <span>UPI &amp; Cash Only</span>
+            </div>
+          </div>
+
+          <div class="iife-status-bar" id="iifeStatusBar">
+            <span class="status-dot"></span>
+            <span id="iifeStatusText">Waiting for IIFE initialization...</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Tasty Thindi Featured Highlights">
+          <div class="showcase-card">
+            <div class="showcase-header">
+              <div>
+                <span class="showcase-kicker">CAMPUS FAVORITES</span>
+                <h3>Today&rsquo;s Hot Counter</h3>
+              </div>
+              <span class="veg-pill"><span class="veg-dot"></span>100% Pure Veg</span>
+            </div>
+
+            <div class="featured-mini-list">
+              <div class="featured-mini-item">
+                <div class="mini-thumb thumb-tiffins">🥞</div>
+                <div class="mini-info">
+                  <strong>Masala Dosa</strong>
+                  <span>South Indian Tiffins</span>
+                </div>
+                <span class="mini-price">₹60</span>
+              </div>
+              <div class="featured-mini-item">
+                <div class="mini-thumb thumb-fastfood">🍜</div>
+                <div class="mini-info">
+                  <strong>Veg Fried Rice</strong>
+                  <span>Fast Food Items</span>
+                </div>
+                <span class="mini-price">₹80</span>
+              </div>
+              <div class="featured-mini-item">
+                <div class="mini-thumb thumb-bakery">🥐</div>
+                <div class="mini-info">
+                  <strong>Veg Puff</strong>
+                  <span>Bakery Items</span>
+                </div>
+                <span class="mini-price">₹25</span>
+              </div>
+              <div class="featured-mini-item">
+                <div class="mini-thumb thumb-sweets">🍯</div>
+                <div class="mini-info">
+                  <strong>Gulab Jamun</strong>
+                  <span>Sweets &amp; Desserts</span>
+                </div>
+                <span class="mini-price">₹45</span>
+              </div>
+              <div class="featured-mini-item">
+                <div class="mini-thumb thumb-beverages">☕</div>
+                <div class="mini-info">
+                  <strong>Filter Coffee</strong>
+                  <span>Tea &amp; Coffee</span>
+                </div>
+                <span class="mini-price">₹25</span>
+              </div>
+            </div>
+
+            <div class="showcase-footer">
+              <div class="discount-note">
+                <span>🎉</span>
+                <span><strong>10% Student Discount</strong> on orders ₹150+</span>
+              </div>
+              <div class="payment-badges">
+                <span class="pay-badge">UPI</span>
+                <span class="pay-badge">Cash</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concept Overview Strip -->
+      <div class="container">
+        <div class="concept-strip">
+          <a href="#variables" class="concept-tile">
+            <span class="concept-num">01</span>
+            <div>
+              <strong>Variables &amp; Scope</strong>
+              <span>var, let, const &amp; lexical</span>
+            </div>
+          </a>
+          <a href="#functions" class="concept-tile">
+            <span class="concept-num">02</span>
+            <div>
+              <strong>JS Functions</strong>
+              <span>Arrow, IIFE &amp; callbacks</span>
+            </div>
+          </a>
+          <a href="#events" class="concept-tile">
+            <span class="concept-num">03</span>
+            <div>
+              <strong>JS Events</strong>
+              <span>Mouse, key, form, window</span>
+            </div>
+          </a>
+          <a href="#event-triggers" class="concept-tile">
+            <span class="concept-num">04</span>
+            <div>
+              <strong>Event Triggers</strong>
+              <span>click(), CustomEvent()</span>
+            </div>
+          </a>
+          <a href="#popups" class="concept-tile">
+            <span class="concept-num">05</span>
+            <div>
+              <strong>Popup Boxes</strong>
+              <span>alert, confirm, prompt</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MODULE 1: JAVASCRIPT VARIABLES & SCOPE -->
+    <section id="variables" class="module-section section-anchor">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Module 01 &bull; Fundamentals</span>
+          <h2>JavaScript Variables &amp; Scope</h2>
+          <p>
+            Variables are named containers used to store and manipulate Tasty Thindi data.
+            Compare <code>var</code>, <code>let</code>, and <code>const</code>, and test global, function, block, and lexical scope interactively.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Declaration Comparison Card -->
+          <div class="card">
+            <div class="card-head">
+              <h3>1.1 Variable Declarations</h3>
+              <span class="chip chip-warm">Comparison</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Declaration</th>
+                    <th>Description</th>
+                    <th>Reassign</th>
+                    <th>Redeclare</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>var</code></td>
+                    <td>Function or globally scoped</td>
+                    <td><span class="badge-yes">Yes</span></td>
+                    <td><span class="badge-yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>let</code></td>
+                    <td>Block-scoped mutable variable</td>
+                    <td><span class="badge-yes">Yes</span></td>
+                    <td><span class="badge-no">No*</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>const</code></td>
+                    <td>Block-scoped constant binding</td>
+                    <td><span class="badge-no">No</span></td>
+                    <td><span class="badge-no">No*</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-footnote">* Within the same scope.</p>
+            <pre class="code-box"><code><span class="tok-kw">var</span> canteenName = <span class="tok-str">"Tasty Thindi"</span>;
+<span class="tok-kw">let</span> cartItems = <span class="tok-num">3</span>;
+<span class="tok-kw">const</span> gstRate = <span class="tok-num">5</span>; <span class="tok-cm">// Fixed 5% GST</span></code></pre>
+          </div>
+
+          <!-- Interactive Scope Console Card -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Interactive Scope Lab</h3>
+              <span class="chip chip-green">Live Runner</span>
+            </div>
+            <p class="card-desc">
+              Execute live variable checks and nested lexical scope demonstrations. Every output also prints to your browser DevTools Console (<code>Ctrl + Shift + I</code>).
+            </p>
+            <div class="input-row-inline">
+              <div class="field">
+                <label for="varFoodInput">Food Item</label>
+                <input type="text" id="varFoodInput" value="Masala Dosa" />
+              </div>
+              <div class="field field-sm">
+                <label for="varPriceInput">Price (₹)</label>
+                <input type="number" id="varPriceInput" value="60" min="1" />
+              </div>
+              <div class="field field-sm">
+                <label for="varQtyInput">Qty</label>
+                <input type="number" id="varQtyInput" value="2" min="1" />
+              </div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" id="exploreScopeBtn">Explore Variable Scope</button>
+              <button type="button" class="btn btn-secondary" id="demoVarLetConstBtn">Test var / let / const</button>
+              <button type="button" class="btn btn-ghost" id="clearVarConsoleBtn">Clear</button>
+            </div>
+            <div class="console-output" id="varConsoleOutput" aria-live="polite">
+              <div class="console-placeholder">Click &ldquo;Explore Variable Scope&rdquo; to execute Module 1 activities...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Types of Scope Grid -->
+        <div class="four-col-grid mt-24">
+          <div class="scope-card">
+            <span class="scope-tag">A. Global Scope</span>
+            <p>Declared outside functions and blocks; accessible everywhere in the script.</p>
+            <pre class="code-box compact"><code><span class="tok-kw">const</span> CANTEEN_NAME = <span class="tok-str">"Tasty Thindi"</span>;
+<span class="tok-kw">function</span> <span class="tok-fn">displayCanteen</span>() {
+  console.log(CANTEEN_NAME);
+}</code></pre>
+          </div>
+          <div class="scope-card">
+            <span class="scope-tag">B. Function Scope</span>
+            <p>Variables declared inside a function stay private to that function.</p>
+            <pre class="code-box compact"><code><span class="tok-kw">function</span> <span class="tok-fn">calculateTempBill</span>() {
+  <span class="tok-kw">let</span> total = <span class="tok-num">120</span>;
+  console.log(total);
+}</code></pre>
+          </div>
+          <div class="scope-card">
+            <span class="scope-tag">C. Block Scope</span>
+            <p><code>let</code> and <code>const</code> inside <code>{ }</code> are only accessible in that block.</p>
+            <pre class="code-box compact"><code><span class="tok-kw">if</span> (<span class="tok-kw">true</span>) {
+  <span class="tok-kw">let</span> discount = <span class="tok-num">20</span>;
+  <span class="tok-kw">const</span> gst = <span class="tok-num">5</span>;
+}</code></pre>
+          </div>
+          <div class="scope-card">
+            <span class="scope-tag">D. Lexical Scope</span>
+            <p>Inner functions can access variables declared in their outer function.</p>
+            <pre class="code-box compact"><code><span class="tok-kw">function</span> <span class="tok-fn">cart</span>() {
+  <span class="tok-kw">let</span> total = <span class="tok-num">240</span>;
+  <span class="tok-kw">function</span> <span class="tok-fn">show</span>() { console.log(total); }
+  show();
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODULE 2: JAVASCRIPT FUNCTIONS -->
+    <section id="functions" class="module-section module-alt section-anchor">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Module 02 &bull; Reusability</span>
+          <h2>JavaScript Functions</h2>
+          <p>
+            Tasty Thindi uses every core function type — declarations for subtotals, expressions for GST,
+            arrow functions for discounts, anonymous callbacks for events, and an IIFE for startup.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Function Playground -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Function Execution Playground</h3>
+              <span class="chip chip-warm">Interactive</span>
+            </div>
+            <div class="input-row-inline">
+              <div class="field field-sm">
+                <label for="fnPriceInput">Item Price (₹)</label>
+                <input type="number" id="fnPriceInput" value="60" min="1" />
+              </div>
+              <div class="field field-sm">
+                <label for="fnQtyInput">Quantity</label>
+                <input type="number" id="fnQtyInput" value="3" min="1" />
+              </div>
+              <div class="field field-sm">
+                <label for="fnDiscountPct">Discount (%)</label>
+                <input type="number" id="fnDiscountPct" value="10" min="0" max="50" />
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" id="btnFnDeclaration">Execute Function Declaration</button>
+              <button type="button" class="btn btn-secondary" id="btnFnExpression">Function Expression</button>
+              <button type="button" class="btn btn-secondary" id="btnFnArrow">Arrow Function</button>
+              <button type="button" class="btn btn-secondary" id="btnFnAnonymous">Anonymous Function</button>
+              <button type="button" class="btn btn-secondary" id="btnFnIIFE">IIFE</button>
+            </div>
+
+            <div class="divider-label">Parameters &amp; Return Values</div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnWithParams">With Parameters</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnWithoutParams">Without Parameters</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnWithReturn">With Return Value</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnWithoutReturn">Without Return Value</button>
+            </div>
+
+            <div class="console-output" id="fnConsoleOutput" aria-live="polite">
+              <div class="console-placeholder">Execute any function type above to inspect live return values...</div>
+            </div>
+          </div>
+
+          <!-- Function Reference Snippets -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Function Patterns in Tasty Thindi</h3>
+              <span class="chip chip-green">5 Types</span>
+            </div>
+            <div class="snippet-stack">
+              <div class="snippet-item">
+                <div class="snippet-title"><strong>A. Function Declaration</strong><span>Item Subtotal</span></div>
+                <pre class="code-box compact"><code><span class="tok-kw">function</span> <span class="tok-fn">calculateItemSubtotal</span>(price, qty) {
+  <span class="tok-kw">return</span> price * qty;
+}</code></pre>
+              </div>
+              <div class="snippet-item">
+                <div class="snippet-title"><strong>B. Function Expression</strong><span>5% GST Calculation</span></div>
+                <pre class="code-box compact"><code><span class="tok-kw">const</span> calculateGST = <span class="tok-kw">function</span>(amount) {
+  <span class="tok-kw">return</span> amount * <span class="tok-num">0.05</span>;
+};</code></pre>
+              </div>
+              <div class="snippet-item">
+                <div class="snippet-title"><strong>C. Arrow Function</strong><span>Student Discount</span></div>
+                <pre class="code-box compact"><code><span class="tok-kw">const</span> calculateDiscount = (amount, rate = <span class="tok-num">0.10</span>) =&gt;
+  amount * rate;</code></pre>
+              </div>
+              <div class="snippet-item">
+                <div class="snippet-title"><strong>D. Anonymous Function</strong><span>Event Callback</span></div>
+                <pre class="code-box compact"><code>btn.addEventListener(<span class="tok-str">"click"</span>, <span class="tok-kw">function</span>() {
+  console.log(<span class="tok-str">"Order action executed!"</span>);
+});</code></pre>
+              </div>
+              <div class="snippet-item">
+                <div class="snippet-title"><strong>E. IIFE</strong><span>App Initialization</span></div>
+                <pre class="code-box compact"><code>(<span class="tok-kw">function</span>() {
+  console.log(<span class="tok-str">"Tasty Thindi App Initialized"</span>);
+})();</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MODULE 3: JAVASCRIPT EVENTS -->
+    <section id="events" class="module-section section-anchor">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Module 03 &bull; Interactivity</span>
+          <h2>JavaScript Events</h2>
+          <p>
+            Interact with live Mouse, Keyboard, Form, and Window/Document event sandboxes below.
+            Every event updates its live indicator card and logs straight to the Console.
+          </p>
+          <div class="btn-group mt-16">
+            <button type="button" class="btn btn-primary" id="testMouseEventsBtn">Test Mouse Events</button>
+            <button type="button" class="btn btn-secondary" id="testKeyboardEventsBtn">Keyboard Events</button>
+            <button type="button" class="btn btn-secondary" id="testFormEventsBtn">Form Events</button>
+          </div>
+        </div>
+
+        <div class="three-col-grid">
+          <!-- Mouse Events Card -->
+          <div class="card event-card">
+            <div class="card-head">
+              <h3>A. Mouse Events</h3>
+              <span class="chip chip-warm">7 Events</span>
+            </div>
+            <div class="mouse-pad" id="mouseEventPad" tabindex="0" role="region" aria-label="Mouse event test pad">
+              <div class="mouse-pad-icon">🍽️</div>
+              <strong>Hover, Click, Double-Click or Hold</strong>
+              <p>Move your pointer here to track coordinates</p>
+              <div class="mouse-telemetry">
+                <span>State: <strong id="mouseStateText">Idle</strong></span>
+                <span>Coords: <strong id="mouseCoordsText">x: 0, y: 0</strong></span>
+              </div>
+            </div>
+            <ul class="mini-event-tags">
+              <li><code>click</code></li>
+              <li><code>dblclick</code></li>
+              <li><code>mouseover</code></li>
+              <li><code>mouseout</code></li>
+              <li><code>mousedown</code></li>
+              <li><code>mouseup</code></li>
+              <li><code>mousemove</code></li>
+            </ul>
+          </div>
+
+          <!-- Keyboard Events Card -->
+          <div class="card event-card">
+            <div class="card-head">
+              <h3>B. Keyboard Events</h3>
+              <span class="chip chip-warm">keydown / keyup</span>
+            </div>
+            <div class="field">
+              <label for="keyboardTestInput">Type anything to test live keys</label>
+              <input type="text" id="keyboardTestInput" placeholder="Try typing Dosa, Coffee, Tea..." />
+            </div>
+            <div class="key-display-box">
+              <div class="key-cap" id="lastKeyCap">—</div>
+              <div class="key-details">
+                <div>Event: <strong id="lastKeyEvent">Waiting...</strong></div>
+                <div>Code: <strong id="lastKeyCode">—</strong></div>
+                <div>Key Count: <strong id="keyPressCount">0</strong></div>
+              </div>
+            </div>
+            <p class="card-desc small">Also tracks <code>keydown</code> globally when not focused in a form field.</p>
+          </div>
+
+          <!-- Form Events Card -->
+          <div class="card event-card">
+            <div class="card-head">
+              <h3>C. Form Events</h3>
+              <span class="chip chip-warm">5 Events</span>
+            </div>
+            <form id="demoOrderForm" novalidate>
+              <div class="field">
+                <label for="demoCustomerInput">Student Name (focus / blur)</label>
+                <input type="text" id="demoCustomerInput" placeholder="Enter your name" />
+                <small class="field-hint" id="demoNameHint">Focus to highlight, blur to validate.</small>
+              </div>
+              <div class="field">
+                <label for="demoCategorySelect">Favorite Category (change)</label>
+                <select id="demoCategorySelect">
+                  <option value="South Indian Tiffins">South Indian Tiffins</option>
+                  <option value="Fast Food Items">Fast Food Items</option>
+                  <option value="Bakery Items">Bakery Items</option>
+                  <option value="Sweets & Desserts">Sweets &amp; Desserts</option>
+                  <option value="Beverages">Beverages (Juices, Shakes, Tea/Coffee)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Submit Preference</button>
+            </form>
+            <div class="form-event-status" id="formEventStatus">Latest form event: waiting...</div>
+          </div>
+        </div>
+
+        <!-- Window & Document Telemetry Bar -->
+        <div class="window-telemetry-bar mt-24">
+          <div class="telemetry-item">
+            <span class="telemetry-label">DOMContentLoaded</span>
+            <strong id="domReadyStatus" class="status-ok">Pending</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">Window Load</span>
+            <strong id="winLoadStatus" class="status-ok">Loading...</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">Viewport (resize)</span>
+            <strong id="viewportSizeText">—</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">Scroll Y (scroll)</span>
+            <strong id="scrollYText">0 px</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODULE 4: JAVASCRIPT EVENT TRIGGERS & HANDLING -->
+    <section id="event-triggers" class="module-section module-alt section-anchor">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Module 04 &bull; Event Flow</span>
+          <h2>JavaScript Event Triggers &amp; Handling</h2>
+          <p>
+            Compare Inline Handlers, DOM Properties, <code>addEventListener()</code>, and <code>removeEventListener()</code>,
+            then programmatically trigger real cart updates using <code>click()</code>, <code>dispatchEvent()</code>, and <code>CustomEvent()</code>.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>4.1 Event Handling Methods</h3>
+              <span class="chip chip-warm">4 Methods</span>
+            </div>
+            <div class="trigger-row">
+              <div>
+                <strong>A. Inline Event Handling</strong>
+                <p>Uses HTML <code>onclick="showInlineMessage()"</code> attribute.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="showInlineMessage()">Inline Click</button>
+            </div>
+            <div class="trigger-row">
+              <div>
+                <strong>B. DOM Event Property</strong>
+                <p>Assigned via <code>element.onclick = function() { ... }</code>.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="domPropBtn">DOM Property</button>
+            </div>
+            <div class="trigger-row">
+              <div>
+                <strong>C. addEventListener()</strong>
+                <p>Attaches reusable listener (<span id="listenerStateBadge" class="badge-yes">Active</span>).</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="listenerTargetBtn">Test Listener</button>
+            </div>
+            <div class="trigger-row">
+              <div>
+                <strong>D. removeEventListener()</strong>
+                <p>Safely removes or re-attaches the handler above.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="removeListenerBtn">Remove Event Listener</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>4.2 Programmatically Trigger Events</h3>
+              <span class="chip chip-green">Custom Events</span>
+            </div>
+            <p class="card-desc">
+              Notice how <strong>Auto Add to Cart</strong> calls <code>.click()</code> directly on the Masala Dosa button in the Menu below!
+            </p>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" id="autoAddCartBtn">Auto Add to Cart</button>
+              <button type="button" class="btn btn-secondary" id="triggerEventBtn">Trigger Event</button>
+              <button type="button" class="btn btn-secondary" id="customEventBtn">Generate Custom Event</button>
+            </div>
+
+            <div class="console-output" id="triggerConsoleOutput" aria-live="polite">
+              <div class="console-placeholder">Event handler logs and dispatched CustomEvent payloads appear here...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MODULE 5: JAVASCRIPT POPUP BOXES -->
+    <section id="popups" class="module-section section-anchor">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Module 05 &bull; Native Dialogs</span>
+          <h2>JavaScript Popup Boxes</h2>
+          <p>
+            Browser-provided dialog boxes for alerts, confirmations, and user input — directly connected to Tasty Thindi&rsquo;s live order checkout flow.
+          </p>
+        </div>
+
+        <div class="three-col-grid">
+          <div class="card popup-card">
+            <div class="popup-icon-badge badge-amber">🔔</div>
+            <h3>A. Alert Box</h3>
+            <p>Displays a notification dialog with an <strong>OK</strong> button. Used to notify order placement success.</p>
+            <pre class="code-box compact"><code>alert(<span class="tok-str">"Order placed successfully!"</span>);</code></pre>
+            <button type="button" class="btn btn-primary btn-block mt-auto" id="btnAlertBox">Alert Box</button>
+          </div>
+
+          <div class="card popup-card">
+            <div class="popup-icon-badge badge-green">✅</div>
+            <h3>B. Confirm Box</h3>
+            <p>Shows <strong>OK</strong> &amp; <strong>Cancel</strong> and returns a Boolean. Confirms orders before processing.</p>
+            <pre class="code-box compact"><code><span class="tok-kw">let</span> ok = confirm(<span class="tok-str">"Place order?"</span>);</code></pre>
+            <button type="button" class="btn btn-secondary btn-block mt-auto" id="btnConfirmOrder">Confirm Order</button>
+          </div>
+
+          <div class="card popup-card">
+            <div class="popup-icon-badge badge-blue">👤</div>
+            <h3>C. Prompt Box</h3>
+            <p>Collects text input from the user and returns a string (or <code>null</code> if cancelled).</p>
+            <pre class="code-box compact"><code><span class="tok-kw">let</span> name = prompt(<span class="tok-str">"Enter your name:"</span>);</code></pre>
+            <button type="button" class="btn btn-secondary btn-block mt-auto" id="btnPromptName">Enter Customer Name</button>
+          </div>
+        </div>
+
+        <div class="popup-result-banner mt-24">
+          <div class="popup-result-item">
+            <span class="telemetry-label">Entered Customer Name</span>
+            <strong id="displayCustomerName">Not provided yet</strong>
+          </div>
+          <div class="popup-result-item">
+            <span class="telemetry-label">Last Confirm Result</span>
+            <strong id="displayConfirmResult">—</strong>
+          </div>
+          <div class="popup-result-item">
+            <span class="telemetry-label">Last Popup Activity</span>
+            <strong id="displayLastPopup">Ready</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MINI APPLICATION: FOOD MENU & SHOPPING CART -->
+    <section id="menu" class="module-section menu-section section-anchor">
+      <div class="container">
+        <div class="section-header menu-header-row">
+          <div>
+            <span class="section-eyebrow">Mini Application &bull; Integrated System</span>
+            <h2>Tasty Thindi Food Menu &amp; Cart</h2>
+            <p>
+              Double-click any food card for item details, hover to highlight, search live, filter by category, and pay via <strong>UPI</strong> or <strong>Cash</strong>.
+            </p>
+          </div>
+          <div class="order-history-pill" id="orderHistoryPill">
+            <span>Orders Placed:</span>
+            <strong id="ordersPlacedCount">0</strong>
+          </div>
+        </div>
+
+        <!-- Menu Controls -->
+        <div class="menu-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="menuSearchInput" placeholder="Search tiffins, fast food, bakery, sweets, juices, tea..." aria-label="Search food menu" />
+          </div>
+
+          <div class="category-select-wrap">
+            <label for="categorySelect" class="sr-only">Filter by category</label>
+            <select id="categorySelect" aria-label="Filter menu by category">
+              <option value="all">All Categories</option>
+              <option value="tiffins">South Indian Tiffins</option>
+              <option value="fastfood">Fast Food Items</option>
+              <option value="bakery">Bakery Items</option>
+              <option value="sweets">Sweets &amp; Desserts</option>
+              <option value="beverages">Beverages (All)</option>
+              <option value="juices">└ Juices</option>
+              <option value="milkshakes">└ Milkshakes</option>
+              <option value="tea-coffee">└ Tea &amp; Coffee</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Food categories">
+          <button type="button" class="filter-tab active" data-filter="all">All Menu</button>
+          <button type="button" class="filter-tab" data-filter="tiffins">South Indian Tiffins</button>
+          <button type="button" class="filter-tab" data-filter="fastfood">Fast Food Items</button>
+          <button type="button" class="filter-tab" data-filter="bakery">Bakery Items</button>
+          <button type="button" class="filter-tab" data-filter="sweets">Sweets &amp; Desserts</button>
+          <button type="button" class="filter-tab" data-filter="beverages">Beverages</button>
+        </div>
+
+        <!-- Beverage Sub-Filter Pills (visible when Beverages selected) -->
+        <div class="sub-filter-tabs hidden" id="beverageSubTabs" aria-label="Beverage sub-categories">
+          <button type="button" class="sub-tab active" data-sub="beverages">All Beverages</button>
+          <button type="button" class="sub-tab" data-sub="juices">🍊 Fresh Juices</button>
+          <button type="button" class="sub-tab" data-sub="milkshakes">🥤 Milkshakes</button>
+          <button type="button" class="sub-tab" data-sub="tea-coffee">☕ Tea &amp; Coffee</button>
+        </div>
+
+        <!-- Menu + Cart Split Layout -->
+        <div class="menu-cart-layout">
+          <!-- Menu Items Grid -->
+          <div class="menu-grid-column">
+            <div class="menu-results-meta">
+              <span id="menuResultsCount">Showing all items</span>
+              <span class="tip-inline">Tip: Double-click any item card for details</span>
+            </div>
+            <div class="food-grid" id="foodMenuGrid" aria-live="polite">
+              <!-- Populated dynamically by script.js -->
+            </div>
+            <div class="empty-menu-state hidden" id="emptyMenuState">
+              <div class="empty-icon">🔍</div>
+              <h3>No matching dishes found</h3>
+              <p>Try searching for &ldquo;Dosa&rdquo;, &ldquo;Puff&rdquo;, &ldquo;Jamun&rdquo;, &ldquo;Juice&rdquo;, or &ldquo;Coffee&rdquo;.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="resetMenuFilterBtn">Show Full Menu</button>
+            </div>
+          </div>
+
+          <!-- Sticky Shopping Cart & Checkout Panel -->
+          <aside class="cart-panel" id="cart" aria-label="Shopping Cart and Checkout">
+            <div class="cart-panel-head">
+              <div>
+                <h3>Your Order Cart</h3>
+                <span class="cart-sub" id="cartSummarySub">0 items selected</span>
+              </div>
+              <button type="button" class="link-btn danger" id="clearCartBtn">Clear All</button>
+            </div>
+
+            <div class="cart-items-list" id="cartItemsList">
+              <div class="cart-empty" id="cartEmptyState">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your Tasty Thindi tray is empty.</p>
+                <span>Add your favorite tiffins, snacks, sweets or drinks to begin!</span>
+              </div>
+            </div>
+
+            <!-- Discount Progress Bar -->
+            <div class="discount-banner" id="discountBanner">
+              <span id="discountBannerText">Add ₹150.00 more to unlock <strong>10% Student Discount</strong>!</span>
+              <div class="progress-track">
+                <div class="progress-fill" id="discountProgressFill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Bill Summary -->
+            <div class="bill-summary">
+              <div class="bill-row">
+                <span>Item Subtotal</span>
+                <strong id="billSubtotal">₹0.00</strong>
+              </div>
+              <div class="bill-row discount-row">
+                <span>Discount <small>(Arrow Fn &bull; 10% on ₹150+)</small></span>
+                <strong id="billDiscount">-₹0.00</strong>
+              </div>
+              <div class="bill-row">
+                <span>GST <small>(Fn Expr &bull; 5%)</small></span>
+                <strong id="billGst">₹0.00</strong>
+              </div>
+              <div class="bill-divider"></div>
+              <div class="bill-row total-row">
+                <span>Final Payable</span>
+                <strong id="billFinalTotal">₹0.00</strong>
+              </div>
+            </div>
+
+            <!-- Checkout Form (ONLY UPI & CASH) -->
+            <form id="checkoutForm" class="checkout-form" novalidate>
+              <div class="field">
+                <div class="label-with-action">
+                  <label for="orderCustomerName">Customer Name *</label>
+                  <button type="button" class="mini-link-btn" id="syncPromptNameBtn">Use prompt()</button>
+                </div>
+                <input type="text" id="orderCustomerName" placeholder="e.g., Sai Kiran" autocomplete="name" />
+                <small class="field-hint" id="orderNameHint"></small>
+              </div>
+
+              <div class="field">
+                <label for="orderNoteInput">Roll No / Table No (Optional)</label>
+                <input type="text" id="orderNoteInput" placeholder="e.g., Table 4 or CS2204" />
+              </div>
+
+              <div class="field">
+                <label class="payment-heading">Payment Option * <span class="only-tag">UPI &amp; Cash Only</span></label>
+                <div class="payment-options" role="radiogroup" aria-label="Payment Method">
+                  <label class="payment-card active" id="payOptionUpi">
+                    <input type="radio" name="paymentMethod" value="UPI" checked />
+                    <span class="pay-card-icon" aria-hidden="true">📱</span>
+                    <span class="pay-card-text">
+                      <strong>UPI</strong>
+                      <small>GPay / PhonePe / Paytm</small>
+                    </span>
+                  </label>
+
+                  <label class="payment-card" id="payOptionCash">
+                    <input type="radio" name="paymentMethod" value="Cash" />
+                    <span class="pay-card-icon" aria-hidden="true">💵</span>
+                    <span class="pay-card-text">
+                      <strong>Cash</strong>
+                      <small>Pay at counter</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- UPI Panel -->
+              <div class="payment-detail-box" id="upiDetailsBox">
+                <div class="upi-row">
+                  <div class="upi-qr-box" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="64" height="64" rx="6" fill="#FFFFFF" />
+                      <rect x="6" y="6" width="18" height="18" rx="2" stroke="#1C1917" stroke-width="3" />
+                      <rect x="11" y="11" width="8" height="8" fill="#C2410C" />
+                      <rect x="40" y="6" width="18" height="18" rx="2" stroke="#1C1917" stroke-width="3" />
+                      <rect x="45" y="11" width="8" height="8" fill="#1C1917" />
+                      <rect x="6" y="40" width="18" height="18" rx="2" stroke="#1C1917" stroke-width="3" />
+                      <rect x="11" y="45" width="8" height="8" fill="#1C1917" />
+                      <rect x="30" y="10" width="4" height="4" fill="#1C1917" />
+                      <rect x="30" y="18" width="4" height="8" fill="#1C1917" />
+                      <rect x="10" y="30" width="8" height="4" fill="#1C1917" />
+                      <rect x="22" y="30" width="12" height="4" fill="#C2410C" />
+                      <rect x="38" y="30" width="6" height="4" fill="#1C1917" />
+                      <rect x="48" y="30" width="10" height="4" fill="#1C1917" />
+                      <rect x="30" y="38" width="6" height="6" fill="#1C1917" />
+                      <rect x="40" y="40" width="8" height="4" fill="#C2410C" />
+                      <rect x="52" y="38" width="6" height="10" fill="#1C1917" />
+                      <rect x="30" y="48" width="10" height="10" fill="#1C1917" />
+                      <rect x="44" y="48" width="14" height="4" fill="#1C1917" />
+                      <rect x="44" y="54" width="6" height="4" fill="#C2410C" />
+                    </svg>
+                  </div>
+                  <div class="upi-info">
+                    <span class="upi-label">Scan or pay to UPI ID</span>
+                    <div class="upi-id-copy">
+                      <code id="upiIdText">tastythindi@upi</code>
+                      <button type="button" class="copy-chip" id="copyUpiBtn">Copy</button>
+                    </div>
+                    <small>Amount auto-calculated: <strong id="upiAmountText">₹0.00</strong></small>
+                  </div>
+                </div>
+                <div class="field mt-10">
+                  <label for="upiRefInput">UPI Transaction ID (Optional for Demo)</label>
+                  <input type="text" id="upiRefInput" placeholder="e.g., 432198765432" />
+                </div>
+              </div>
+
+              <!-- Cash Panel -->
+              <div class="payment-detail-box hidden" id="cashDetailsBox">
+                <div class="cash-info-row">
+                  <span class="cash-badge">🪙</span>
+                  <div>
+                    <strong>Pay at Tasty Thindi Counter</strong>
+                    <p>Hand over <strong id="cashAmountText">₹0.00</strong> in cash when you collect your fresh order using the token number generated below.</p>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="placeOrderBtn">
+                Place Order &bull; <span id="placeOrderAmount">₹0.00</span>
+              </button>
+            </form>
+          </aside>
+        </div>
+
+        <!-- Concept Mapping Reference Table (from Lab Spec) -->
+        <div class="card mt-32">
+          <div class="card-head">
+            <h3>JavaScript Concept Mapping</h3>
+            <span class="chip chip-green">WT Lab Task 03 Complete</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table mapping-table">
+              <thead>
+                <tr>
+                  <th>Application Requirement</th>
+                  <th>JavaScript Concept</th>
+                  <th>Where Implemented</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Store canteen name &amp; GST rate</td><td><code>const</code> variables</td><td><code>CANTEEN_NAME</code>, <code>GST_RATE</code> in <code>script.js</code></td></tr>
+                <tr><td>Store cart items &amp; quantity</td><td><code>let</code> variables</td><td><code>cart</code> array &amp; live counters</td></tr>
+                <tr><td>Calculate item subtotal</td><td>Function Declaration</td><td><code>calculateItemSubtotal(price, qty)</code></td></tr>
+                <tr><td>Calculate 5% GST</td><td>Function Expression</td><td><code>calculateGST = function(amount)</code></td></tr>
+                <tr><td>Calculate 10% student discount</td><td>Arrow Function</td><td><code>calculateDiscount = (amount) =&gt; ...</code></td></tr>
+                <tr><td>Initialize Tasty Thindi app</td><td>IIFE</td><td>Startup initialization block</td></tr>
+                <tr><td>Add items &amp; interact</td><td>Click / dblclick / hover</td><td>Food cards &amp; Add to Cart buttons</td></tr>
+                <tr><td>Search menu live</td><td><code>input</code> &amp; <code>keyup</code></td><td>Menu search bar</td></tr>
+                <tr><td>Update quantities / category</td><td><code>change</code> event</td><td>Cart quantity inputs &amp; dropdown</td></tr>
+                <tr><td>Auto add an item</td><td><code>element.click()</code></td><td>Module 4 &ldquo;Auto Add to Cart&rdquo; button</td></tr>
+                <tr><td>Notify cart &amp; order updates</td><td><code>CustomEvent</code> / <code>dispatchEvent</code></td><td><code>itemAdded</code> &amp; <code>orderPlaced</code> events</td></tr>
+                <tr><td>Confirm, collect name &amp; notify</td><td><code>confirm()</code>, <code>prompt()</code>, <code>alert()</code></td><td>Checkout &amp; Module 5 section</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>TASTY THINDI</strong>
+        <p>Fresh South Indian Tiffins &bull; Fast Food &bull; Bakery &bull; Sweets &amp; Desserts &bull; Juices, Milkshakes, Tea &amp; Coffee</p>
+      </div>
+      <div class="footer-meta">
+        <span>Accepted Payments: <strong>UPI</strong> &amp; <strong>Cash</strong> Only</span>
+        <span class="footer-sep">&bull;</span>
+        <span>WT Lab Task – 03 &bull; Built with HTML, CSS &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Item Detail Modal (triggered by dblclick) -->
+  <div class="modal-backdrop hidden" id="itemDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalItemTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeItemModalBtn" aria-label="Close item details">&times;</button>
+      <div class="modal-visual" id="modalItemVisual"></div>
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="veg-pill"><span class="veg-dot"></span>Pure Veg</span>
+          <span class="chip chip-warm" id="modalItemCategory">Category</span>
+        </div>
+        <h3 id="modalItemTitle">Food Item</h3>
+        <p id="modalItemDesc">Delicious item freshly prepared at Tasty Thindi.</p>
+        <div class="modal-meta-row">
+          <div><span>Price</span><strong id="modalItemPrice">₹0</strong></div>
+          <div><span>Prep Time</span><strong id="modalItemPrep">5–10 min</strong></div>
+          <div><span>Serving</span><strong id="modalItemServing">1 Plate</strong></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="modalAddToCartBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Receipt Modal -->
+  <div class="modal-backdrop hidden" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-card receipt-card">
+      <button type="button" class="modal-close" id="closeReceiptModalBtn" aria-label="Close receipt">&times;</button>
+      <div class="receipt-head">
+        <div class="receipt-check">✓</div>
+        <span class="eyebrow-pill small">Order Confirmed</span>
+        <h3 id="receiptTitle">Thank You for Ordering!</h3>
+        <p id="receiptSubtitle">Your Tasty Thindi order is being freshly prepared.</p>
+      </div>
+      <div class="receipt-token-box">
+        <span>ORDER TOKEN</span>
+        <strong id="receiptToken">#TT-101</strong>
+      </div>
+      <div class="receipt-details" id="receiptDetails"></div>
+      <div class="receipt-items" id="receiptItems"></div>
+      <div class="btn-group mt-16">
+        <button type="button" class="btn btn-secondary" id="printReceiptBtn">Print Receipt</button>
+        <button type="button" class="btn btn-primary" id="doneReceiptBtn">Order More</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Back to Top Button (shown via scroll event) -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+</body>
+</html>
